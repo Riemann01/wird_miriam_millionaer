@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0b3d">
+<title>Wird Miriam Millionär?</title>
+<style>
+:root{
+  --night:#07082b; --indigo:#1a1c78; --violet:#3a2a9c; --gold:#f3c25b; --gold-d:#b8862b;
+  --ink:#f4f1ff; --ok:#1f9d55; --bad:#c43a4a;
+  --serif:"Palatino Linotype",Palatino,"Book Antiqua",Georgia,serif;
+  --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{min-height:100%}
+body{
+  font-family:var(--sans);color:var(--ink);
+  background:radial-gradient(ellipse at 50% -10%,var(--violet),var(--indigo) 40%,var(--night) 85%) fixed;
+  padding:env(safe-area-inset-top) 14px calc(env(safe-area-inset-bottom) + 18px);
+  display:flex;justify-content:center;
+}
+main{width:100%;max-width:520px;display:flex;flex-direction:column;gap:14px;padding-top:10px}
+.hidden{display:none!important}
+
+/* Logo */
+.logo{width:100%;max-width:300px;margin:0 auto;display:block}
+.logo text{font-family:var(--serif);font-weight:700;text-anchor:middle}
+
+/* Start / Ende */
+.card{background:rgba(7,8,43,.55);border:2px solid var(--gold-d);border-radius:22px;padding:22px 18px;text-align:center;display:flex;flex-direction:column;gap:14px}
+.card h2{font-family:var(--serif);font-size:1.5rem;color:var(--gold)}
+.card p{line-height:1.5;opacity:.92}
+.big{font-family:var(--serif);font-size:2.6rem;color:var(--gold);font-weight:700}
+.btn{
+  font:inherit;font-weight:700;font-size:1.05rem;color:#2a1c00;border:0;border-radius:999px;
+  padding:14px 26px;background:linear-gradient(#ffe29a,var(--gold) 55%,var(--gold-d));
+  box-shadow:0 4px 0 #7a5718,0 8px 18px rgba(0,0,0,.35);cursor:pointer;align-self:center;
+}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #7a5718}
+.btn:focus-visible,.ans:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* Gewinn-Leiste */
+.ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.step{
+  font-size:.82rem;font-weight:700;text-align:center;padding:7px 2px;border-radius:10px;
+  border:1.5px solid rgba(243,194,91,.4);background:rgba(7,8,43,.5);color:rgba(244,241,255,.7);
+}
+.step.now{background:var(--gold);color:#2a1c00;border-color:var(--gold)}
+.step.won{background:var(--ok);border-color:var(--ok);color:#fff}
+.step.lost{background:var(--bad);border-color:var(--bad);color:#fff;text-decoration:line-through}
+.bank{display:flex;justify-content:space-between;align-items:baseline;font-size:.95rem;padding:0 4px}
+.bank b{font-family:var(--serif);font-size:1.4rem;color:var(--gold)}
+
+/* Frage */
+.question{
+  font-family:var(--serif);font-size:1.25rem;line-height:1.35;text-align:center;
+  padding:20px 16px;min-height:120px;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(var(--indigo),var(--night));
+  border:2px solid var(--gold);border-radius:999px / 38px;
+  box-shadow:0 0 0 4px rgba(243,194,91,.12),0 10px 24px rgba(0,0,0,.4);
+}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ans{
+  font:inherit;color:var(--ink);text-align:left;cursor:pointer;
+  display:flex;gap:8px;align-items:center;min-height:68px;padding:10px 14px;
+  background:linear-gradient(var(--indigo),var(--night));
+  border:2px solid var(--gold-d);border-radius:999px / 30px;
+  font-size:.98rem;line-height:1.2;overflow-wrap:anywhere;hyphens:auto;
+}
+.ans i{font-style:normal;font-weight:700;color:var(--gold);font-family:var(--serif)}
+.ans.pick{background:var(--gold);color:#2a1c00;border-color:var(--gold)}
+.ans.pick i{color:#2a1c00}
+.ans.right{background:var(--ok);border-color:#7be0a5;color:#fff}
+.ans.right i{color:#fff}
+.ans.wrong{background:var(--bad);border-color:#ff9aa6;color:#fff}
+.ans.wrong i{color:#fff}
+.ans:disabled{cursor:default}
+.ans:disabled:not(.right):not(.wrong):not(.pick){opacity:.55}
+
+.result{text-align:center;min-height:2.6em;font-weight:600;line-height:1.35}
+.result.ok{color:#7be0a5}.result.bad{color:#ff9aa6}
+
+/* Ergebnisliste */
+.sum{display:grid;gap:6px;text-align:left}
+.sum div{display:flex;justify-content:space-between;padding:8px 12px;border-radius:10px;background:rgba(255,255,255,.06);font-size:.95rem}
+.sum .y b{color:#7be0a5}.sum .n b{color:#ff9aa6}
+
+@media (max-width:360px){.ans{font-size:.88rem;padding:8px 10px}.question{font-size:1.1rem}}
+@media (prefers-reduced-motion:no-preference){
+  .question,.ans{animation:in .35s ease-out both}
+  @keyframes in{from{opacity:0;transform:scale(.97)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<main>
+  <!-- Logo -->
+  <svg class="logo" viewBox="0 0 300 170" role="img" aria-label="Wird Miriam Millionär?">
+    <defs>
+      <radialGradient id="bg" cx="50%" cy="35%" r="70%"><stop offset="0" stop-color="#4b36c9"/><stop offset="1" stop-color="#0a0b3d"/></radialGradient>
+      <linearGradient id="gd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe9a8"/><stop offset=".55" stop-color="#f3c25b"/><stop offset="1" stop-color="#a97a22"/></linearGradient>
+    </defs>
+    <ellipse cx="150" cy="85" rx="142" ry="78" fill="none" stroke="url(#gd)" stroke-width="5"/>
+    <ellipse cx="150" cy="85" rx="132" ry="69" fill="url(#bg)" stroke="#f3c25b" stroke-width="1.5"/>
+    <ellipse cx="150" cy="85" rx="120" ry="58" fill="none" stroke="rgba(243,194,91,.45)" stroke-width="1" stroke-dasharray="2 5"/>
+    <text x="150" y="62" font-size="27" fill="#f4f1ff">Wird</text>
+    <text x="150" y="98" font-size="37" fill="url(#gd)">Miriam</text>
+    <text x="150" y="130" font-size="25" fill="#f4f1ff" letter-spacing="1">Millionär?</text>
+    <g fill="#f3c25b"><circle cx="38" cy="85" r="3"/><circle cx="262" cy="85" r="3"/></g>
+  </svg>
+
+  <!-- Startseite -->
+  <section id="start" class="card">
+    <h2>Bereit, Miriam?</h2>
+    <p>Acht Fragen, bis zu <b id="maxPrize"></b> zu gewinnen. Mit jeder richtigen Antwort steigt dein Gewinn auf den Wert der Frage. Eine falsche Antwort ist kein Drama: Du spielst trotzdem weiter, nur der Gewinn steigt dann nicht.</p>
+    <button class="btn" id="startBtn">Spiel starten</button>
+  </section>
+
+  <!-- Spiel -->
+  <section id="game" class="hidden" style="display:flex;flex-direction:column;gap:14px">
+    <div class="ladder" id="ladder" aria-label="Gewinnstufen"></div>
+    <div class="bank"><span id="qLabel"></span><span>Gewinn <b id="bank"></b></span></div>
+    <div class="question" id="question" aria-live="polite"></div>
+    <div class="answers" id="answers"></div>
+    <div class="result" id="result" aria-live="polite"></div>
+    <button class="btn hidden" id="nextBtn">Weiter</button>
+  </section>
+
+  <!-- Ende -->
+  <section id="end" class="card hidden">
+    <h2 id="endTitle"></h2>
+    <div class="big" id="endSum"></div>
+    <p id="endText"></p>
+    <div class="sum" id="summary"></div>
+    <button class="btn" id="againBtn">Nochmal spielen</button>
+  </section>
+</main>
+
+<script>
+/* ============================================================
+   HIER DEINE FRAGEN EINTRAGEN
+   - text:    die Frage
+   - answers: genau 4 Antworten (A, B, C, D)
+   - correct: Nummer der richtigen Antwort (0 = A, 1 = B, 2 = C, 3 = D)
+   - info:    optionaler Kommentar, der nach der Antwort erscheint
+   Die Preise stehen in PRIZES (in Euro), eine Frage pro Preis.
+   ============================================================ */
+const PRIZES = [0.2, 0.5, 1, 2, 4, 7, 10, 14];
+
+const QUESTIONS = [
+  { text: "Beispielfrage 1: Welche Farbe hat der Himmel an einem klaren Tag?",
+    answers: ["Grün", "Blau", "Pink", "Schwarz"], correct: 1, info: "Kleiner Kommentar zur Antwort." },
+  { text: "Beispielfrage 2: Wie heißt die Hauptstadt von Deutschland?",
+    answers: ["München", "Hamburg", "Berlin", "Köln"], correct: 2, info: "" },
+  { text: "Beispielfrage 3: Trage hier deine erste echte Frage ein.",
+    answers: ["Antwort A", "Antwort B", "Antwort C", "Antwort D"], correct: 0, info: "" },
+  { text: "Beispielfrage 4: Noch eine Platzhalterfrage.",
+    answers: ["Antwort A", "Antwort B", "Antwort C", "Antwort D"], correct: 3, info: "" },
+  { text: "Beispielfrage 5: Noch eine Platzhalterfrage.",
+    answers: ["Antwort A", "Antwort B", "Antwort C", "Antwort D"], correct: 1, info: "" },
+  { text: "Beispielfrage 6: Noch eine Platzhalterfrage.",
+    answers: ["Antwort A", "Antwort B", "Antwort C", "Antwort D"], correct: 2, info: "" },
+  { text: "Beispielfrage 7: Noch eine Platzhalterfrage.",
+    answers: ["Antwort A", "Antwort B", "Antwort C", "Antwort D"], correct: 0, info: "" },
+  { text: "Beispielfrage 8: Die Millionenfrage … na ja, fast.",
+    answers: ["Antwort A", "Antwort B", "Antwort C", "Antwort D"], correct: 3, info: "" }
+];
+/* ============================================================ */
+
+const eur = n => n.toLocaleString("de-DE", {style:"currency", currency:"EUR"});
+const $ = id => document.getElementById(id);
+const LETTERS = ["A","B","C","D"];
+let idx, bank, results, locked, picked;
+
+function show(id){ ["start","game","end"].forEach(s => $(s).classList.toggle("hidden", s !== id)); }
+
+function renderLadder(){
+  $("ladder").innerHTML = PRIZES.map((p,i) => {
+    const cls = results[i] === true ? "won" : results[i] === false ? "lost" : i === idx ? "now" : "";
+    return `<div class="step ${cls}">${eur(p)}</div>`;
+  }).join("");
+}
+
+function startGame(){
+  idx = 0; bank = 0; results = []; show("game"); loadQuestion();
+}
+
+function loadQuestion(){
+  const q = QUESTIONS[idx];
+  locked = false; picked = null;
+  $("qLabel").textContent = `Frage ${idx+1} von ${QUESTIONS.length} · ${eur(PRIZES[idx])}`;
+  $("bank").textContent = eur(bank);
+  $("question").textContent = q.text;
+  $("result").textContent = ""; $("result").className = "result";
+  $("nextBtn").classList.add("hidden");
+  $("answers").innerHTML = "";
+  q.answers.forEach((a,i) => {
+    const b = document.createElement("button");
+    b.className = "ans"; b.innerHTML = `<i>${LETTERS[i]}:</i><span></span>`;
+    b.lastChild.textContent = a;
+    b.addEventListener("click", () => choose(i));
+    $("answers").appendChild(b);
+  });
+  renderLadder();
+}
+
+/* Zwei Schritte: erst antippen (gold), dann bestätigen durch erneutes Tippen */
+function choose(i){
+  if (locked) return;
+  const btns = [...$("answers").children];
+  if (picked !== i){
+    picked = i;
+    btns.forEach((b,k) => b.classList.toggle("pick", k === i));
+    $("result").textContent = "Final? Tippe die Antwort nochmal an.";
+    return;
+  }
+  locked = true;
+  const q = QUESTIONS[idx], ok = i === q.correct;
+  btns.forEach(b => b.disabled = true);
+  btns[i].classList.remove("pick");
+  btns[q.correct].classList.add("right");
+  if (!ok) btns[i].classList.add("wrong");
+  results[idx] = ok;
+  if (ok) bank = PRIZES[idx];
+  $("bank").textContent = eur(bank);
+  $("result").className = "result " + (ok ? "ok" : "bad");
+  $("result").textContent = (ok ? `Richtig! Dein Gewinn steigt auf ${eur(PRIZES[idx])}. ` : `Leider falsch, aber du spielst weiter. Dein Gewinn bleibt bei ${eur(bank)}. `) + (q.info || "");
+  renderLadder();
+  $("nextBtn").textContent = idx === QUESTIONS.length - 1 ? "Zum Ergebnis" : "Nächste Frage";
+  $("nextBtn").classList.remove("hidden");
+}
+
+function next(){
+  if (idx < QUESTIONS.length - 1){ idx++; loadQuestion(); }
+  else finish();
+}
+
+function finish(){
+  const right = results.filter(Boolean).length;
+  const all = right === QUESTIONS.length;
+  $("endTitle").textContent = all ? "Miriam ist Millionärin!" : right === 0 ? "Das war nix, Miriam" : "Geschafft!";
+  $("endSum").textContent = eur(bank);
+  $("endText").textContent = `${right} von ${QUESTIONS.length} Fragen richtig.`;
+  $("summary").innerHTML = PRIZES.map((p,i) =>
+    `<div class="${results[i] ? "y" : "n"}"><span>Frage ${i+1}</span><b>${results[i] ? "→ " + eur(p) : "falsch"}</b></div>`).join("");
+  show("end");
+}
+
+$("maxPrize").textContent = eur(Math.max(...PRIZES));
+$("startBtn").addEventListener("click", startGame);
+$("nextBtn").addEventListener("click", next);
+$("againBtn").addEventListener("click", startGame);
+</script>
+</body>
+</html>
