@@ -293,7 +293,6 @@ function useJoker(name){
 }
 
 document.querySelectorAll(".joker").forEach(b => b.addEventListener("click", () => useJoker(b.dataset.j)));
-$("maxPrize").textContent = eur(Math.max(...PRIZES));
 $("startBtn").addEventListener("click", startGame);
 $("nextBtn").addEventListener("click", next);
 $("againBtn").addEventListener("click", startGame);
